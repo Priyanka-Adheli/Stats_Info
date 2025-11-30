@@ -172,3 +172,158 @@
 - **Check**: A·adj(A) = [[-2,0],[0,-2]] = det(A)·I ✓
 
 This comprehensive cheatsheet covers all essential properties, edge cases, and common traps for probability and matrix algebra MCQs.
+
+
+
+
+Of course! Using combinations (**nCr**) is a very efficient way to solve probability problems involving drawing multiple items, especially **without replacement**.
+
+---
+
+## **1. The Basic Idea**
+
+When selecting `r` items from `n` without replacement and **the order doesn't matter**, we use combinations:
+\[
+\text{Total possible outcomes} = C(n, r) = \frac{n!}{r!(n-r)!}
+\]
+
+The probability is then:
+\[
+P(\text{Event}) = \frac{\text{Number of favorable outcomes}}{\text{Total possible outcomes}} = \frac{C(\text{favorable}, \text{needed})}{C(\text{total}, \text{drawn})}
+\]
+
+---
+
+## **2. Examples with Two Draws (n=2)**
+
+### **Example 1: Marbles**
+A bag has **5 Red (R)** and **3 Blue (B)** marbles. We draw **2 marbles** without replacement.
+
+**Total ways to draw 2 marbles from 8:**
+\[
+C(8, 2) = 28
+\]
+
+**(a) P(Both Red):**
+- Choose 2 red from 5 red: \( C(5, 2) = 10 \)
+- \[
+P(\text{Both Red}) = \frac{C(5, 2)}{C(8, 2)} = \frac{10}{28} = \frac{5}{14}
+\]
+
+**(b) P(One Red and One Blue):**
+- Choose 1 red from 5: \( C(5, 1) = 5 \)
+- Choose 1 blue from 3: \( C(3, 1) = 3 \)
+- \[
+P(\text{One R, One B}) = \frac{C(5, 1) \times C(3, 1)}{C(8, 2)} = \frac{5 \times 3}{28} = \frac{15}{28}
+\]
+
+**(c) P(Both Blue):**
+- Choose 2 blue from 3 blue: \( C(3, 2) = 3 \)
+- \[
+P(\text{Both Blue}) = \frac{C(3, 2)}{C(8, 2)} = \frac{3}{28}
+\]
+
+---
+
+### **Example 2: Cards**
+A standard deck has **52 cards**: 4 suits of 13 ranks.
+
+**Total ways to draw 2 cards from 52:**
+\[
+C(52, 2) = 1326
+\]
+
+**(a) P(Both Aces):**
+- Choose 2 aces from 4 aces: \( C(4, 2) = 6 \)
+- \[
+P(\text{Both Aces}) = \frac{6}{1326} = \frac{1}{221}
+\]
+
+**(b) P(One Ace and One King):**
+- Choose 1 ace from 4: \( C(4, 1) = 4 \)
+- Choose 1 king from 4: \( C(4, 1) = 4 \)
+- \[
+P(\text{Ace and King}) = \frac{4 \times 4}{1326} = \frac{16}{1326} = \frac{8}{663}
+\]
+
+---
+
+## **3. Examples with Three Draws (n=3)**
+
+### **Example 3: Committee Selection**
+A group has **7 Men** and **5 Women**. A committee of **3** is selected randomly.
+
+**Total ways:**
+\[
+C(12, 3) = 220
+\]
+
+**(a) P(All Men):**
+\[
+P = \frac{C(7, 3)}{C(12, 3)} = \frac{35}{220} = \frac{7}{44}
+\]
+
+**(b) P(2 Men and 1 Woman):**
+\[
+P = \frac{C(7, 2) \times C(5, 1)}{C(12, 3)} = \frac{21 \times 5}{220} = \frac{105}{220} = \frac{21}{44}
+\]
+
+**(c) P(At least 1 Woman):**
+- Easier: 1 - P(All Men) = \( 1 - \frac{7}{44} = \frac{37}{44} \)
+
+---
+
+## **4. The General Formula (Hypergeometric Distribution)**
+
+When you have:
+- **N** total items
+- **K** "success" items
+- **n** items drawn without replacement
+- **k** number of successful items you want
+
+\[
+P(\text{exactly k successes}) = \frac{C(K, k) \times C(N-K, n-k)}{C(N, n)}
+\]
+
+---
+
+### **Example 4: Lottery**
+A lottery has 50 numbers. You pick 6. The lottery draws 6 winning numbers.
+
+**P(Exactly 4 winning numbers)** if you have one ticket:
+- \( N = 50, K = 6, n = 6, k = 4 \)
+- Choose 4 correct from 6 winning: \( C(6, 4) = 15 \)
+- Choose 2 wrong from 44 non-winning: \( C(44, 2) = 946 \)
+- Total ways to draw 6 from 50: \( C(50, 6) \)
+- \[
+P = \frac{15 \times 946}{C(50, 6)}
+\]
+
+---
+
+## **5. With Replacement using nCr**
+
+With replacement, the **binomial distribution** is used, which also involves `nCr`:
+
+\[
+P(\text{k successes in n trials}) = C(n, k) \cdot p^k \cdot (1-p)^{n-k}
+\]
+Where `p` is the probability of success on a single trial.
+
+### **Example:**
+Coin tossed 5 times. P(Exactly 3 Heads)?
+- \( n=5, k=3, p=0.5 \)
+- \[
+P = C(5, 3) \cdot (0.5)^3 \cdot (0.5)^2 = 10 \cdot \frac{1}{8} \cdot \frac{1}{4} = \frac{10}{32} = \frac{5}{16}
+\]
+
+---
+
+## **6. Quick Summary**
+
+| Scenario | Without Replacement | With Replacement |
+|----------|---------------------|------------------|
+| **Order matters** | Permutations `P(n,r)` | `n^r` |
+| **Order doesn't matter** | **Combinations `C(n,r)`** (Hypergeometric) | **`C(n,k) p^k (1-p)^(n-k)`** (Binomial) |
+
+**Key Advantage of nCr Method:** You don't need to worry about the order of drawing, which simplifies calculation significantly for "without replacement" problems.
